@@ -28,8 +28,8 @@ def player(board):
 
     # Checking for game in progress
     if terminal(board) == False:
-        #Choose X when the board counts are equal, otherwise it's O turn.
-        #Will return X as the default starter because 0==0
+        # Choose X when the board counts are equal, otherwise it's O turn.
+        # Will return X as the default starter because 0==0
         x_count = 0
         o_count = 0
         for i in range(len(board)):
@@ -55,7 +55,7 @@ def actions(board):
         for j in range(len(board[i])):
             if board[i][j] == EMPTY:
                 # for every empty space, add it to the set of possible actions
-                action = (i,j)
+                action = (i, j)
                 actionset.add(action)
 
     return actionset
@@ -90,10 +90,10 @@ def winner(board):
     for i in range(len(board)):
         # Check the current row for a win state
         boardrow = board[i]
-        if boardrow == [X,X,X]:
+        if boardrow == [X, X, X]:
             whowon = X
             break
-        if boardrow == [O,O,O]:
+        if boardrow == [O, O, O]:
             whowon = O
             break
 
@@ -105,21 +105,22 @@ def winner(board):
         for j in range(len(board[i])):
             boardColumn.append(board[j][i])
         # Check each column as they complete
-        if boardColumn == [X,X,X]:
+        if boardColumn == [X, X, X]:
             whowon = X
             break
-        if boardColumn == [O,O,O]:
+        if boardColumn == [O, O, O]:
             whowon = O
             break
         boardColumn = []
 
     # i for loop is done, so we check our right diagonal scenario
-    if boardDiagonalR == [X,X,X] or boardDiagonalL == [X,X,X]:
+    if boardDiagonalR == [X, X, X] or boardDiagonalL == [X, X, X]:
         whowon = X
-    if boardDiagonalR == [O,O,O] or boardDiagonalL == [O,O,O]:
+    if boardDiagonalR == [O, O, O] or boardDiagonalL == [O, O, O]:
         whowon = O
 
     return whowon
+
 
 def terminal(board):
     """
@@ -181,7 +182,7 @@ def minimax(board):
                     # no wins, no blocks, now figure out best next move to achieve a win
                     if len(blockaction) == 0 and len(resultboardlist) > 0:
                         while resultboardlist:
-                            #these are all the possible scenarios, lets see if there is one we win
+                            # these are all the possible scenarios, lets see if there is one we win
                             resultboard_opp = resultboardlist.pop()
                             actionset_next = actions(resultboard_opp)
                             while actionset_next:
